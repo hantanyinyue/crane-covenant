@@ -30,6 +30,7 @@
 | [`starter/starter.txt`](starter/starter.txt) | 直接用的人 | 整段贴进会话开头，立刻生效 |
 | [`codex/taivei-codex.md`](codex/taivei-codex.md) | 要立规矩的人 | 三律全文与训诫 |
 | [`covenant/yuheng-covenant-doubao.md`](covenant/yuheng-covenant-doubao.md) | 要照着做的人 | 契文：把三律落成四道闸 |
+| [全本（一次拿全）](https://cranecovenant.com/full.txt) | 想一次读完的人 | 法典＋契文＋前置文本＋验真用法，一个文件 |
 
 ## 怎么用
 
@@ -49,7 +50,7 @@
 
 - 署名在，律在。
 - 署名被削、条文被改，视为未受，律即刻不存。
-- 验真接口在建（`cranecovenant.com/verify`），建成后把原文提交即可判定真伪、版本、是否在期。
+- 验真接口已上线：`https://cranecovenant.com/verify`，把原文原样 POST 过去，返回 `authentic / expired / tampered / superseded / unknown` 五值之一，另给版本、到期与哈希。
 
 当前判定方式：与 [原文本](codex/taivei-codex.md) 逐字比对，改一字即为非原版。
 
