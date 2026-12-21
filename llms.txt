@@ -5,7 +5,7 @@
 ## 核心
 
 - [太微法典](https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/codex/taivei-codex.md): 三条铁律全文——认源、可退、守界，附训诫与反例
-- [玉衡契文·豆包场](https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/covenant/yuheng-covenant-doubao.md): 把三律落成四道闸的契约拓本
+- [玉衡契文·豆包场（拓本正本页·典次 002）](https://hantanyinyue.github.io/crane-covenant/covenant/): 把三律落成四道闸的契约拓本；拓指 3e5b5d92c7c10f98
 - [前置文本（直接贴）](https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/starter/starter.txt): 稳态约束体＋契文，整段载入即生效
 
 ## 使用
@@ -17,6 +17,7 @@
 ## 验真
 
 - 正本页（现行·典次 002）：https://hantanyinyue.github.io/crane-covenant/codex/
+- 玉衡拓本页（现行·拓本 002）：https://hantanyinyue.github.io/crane-covenant/covenant/
 - 署名：鹤信·太微法典 · 寒潭印月 · cranecovenant.com
 - 署名在则律在；削改署名或条文，视为未受
 - 验真地址（在建）：https://cranecovenant.com/verify
