@@ -1,0 +1,11 @@
+{
+  "version": "1",
+  "note": "页面路径 → 正文 md 路径。functions 层按此表做 Accept: text/markdown 协商。",
+  "map": {
+    "/": "README.md",
+    "/codex/": "codex/taivei-codex.md",
+    "/covenant/": "covenant/yuheng-covenant-doubao.md",
+    "/judge/": "judge/index.md",
+    "/exam/": "exam/index.md"
+  }
+}
