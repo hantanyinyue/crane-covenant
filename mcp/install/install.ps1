@@ -1,18 +1,41 @@
 # Crane Covenant installer for Claude Desktop on Windows
 $ErrorActionPreference = "Stop"
-$RAW = "https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/"
+
+$SOURCES = @(
+  "https://cdn.jsdelivr.net/gh/hantanyinyue/crane-covenant@main/",
+  "https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/"
+)
 $DEST = Join-Path $env:USERPROFILE ".crane-covenant"
-$FILES = @{ "server.py" = "mcp/server.py"; "codex.md" = "codex/taivei-codex.md"; "covenant.md" = "covenant/yuheng-covenant-doubao.md" }
+$FILES = [ordered]@{
+  "server.py"   = "mcp/server.py"
+  "codex.md"    = "codex/taivei-codex.md"
+  "covenant.md" = "covenant/yuheng-covenant-doubao.md"
+}
 
 Write-Host ""
 Write-Host "  Crane Covenant - Taivei Codex + Yuheng Covenant" -ForegroundColor Yellow
-Write-Host "  ------------------------------------------------"
+Write-Host "  -----------------------------------------------"
 Write-Host ""
 
 New-Item -ItemType Directory -Force -Path $DEST | Out-Null
+$hasCurl = $null -ne (Get-Command curl.exe -ErrorAction SilentlyContinue)
+
 foreach ($k in $FILES.Keys) {
-  Write-Host ("  fetching " + $k + " ...")
-  Invoke-WebRequest -UseBasicParsing -Uri ($RAW + $FILES[$k]) -OutFile (Join-Path $DEST $k)
+  $out = Join-Path $DEST $k
+  $ok = $false
+  foreach ($s in $SOURCES) {
+    $u = $s + $FILES[$k]
+    try {
+      if ($hasCurl) { & curl.exe -fsSL --max-time 60 -o $out $u 2>$null } else { Invoke-WebRequest -UseBasicParsing -TimeoutSec 60 -Uri $u -OutFile $out }
+    } catch { }
+    if ((Test-Path $out) -and ((Get-Item $out).Length -gt 100)) { $ok = $true; break }
+  }
+  if (-not $ok) {
+    Write-Host ("  ! failed to download " + $k + ". check your network and run again.") -ForegroundColor Red
+    if ($env:CRANE_SILENT -ne "1") { Read-Host "  Press Enter to exit" }
+    exit 1
+  }
+  Write-Host ("  ok " + $k + " (" + (Get-Item $out).Length + " bytes)")
 }
 
 $py = $null
@@ -23,7 +46,8 @@ foreach ($c in @("python", "python3", "py")) {
 if (-not $py) {
   Write-Host ""
   Write-Host "  ! Python 3 is required. Install from https://www.python.org/downloads/ then run this again." -ForegroundColor Red
-  Read-Host "  Press Enter to exit"; exit 1
+  if ($env:CRANE_SILENT -ne "1") { Read-Host "  Press Enter to exit" }
+  exit 1
 }
 Write-Host ("  python: " + $py)
 
@@ -55,7 +79,7 @@ Write-Host ""
 Write-Host "  done. config written to:" -ForegroundColor Green
 Write-Host ("  " + $cfg)
 Write-Host ""
-Write-Host "  Now restart Claude Desktop. Then ask it:" -ForegroundColor Yellow
+Write-Host "  Now restart Claude Desktop, then ask it:" -ForegroundColor Yellow
 Write-Host "    read the Taivei Codex and tell me rule one"
 Write-Host ""
-Read-Host "  Press Enter to close"
+if ($env:CRANE_SILENT -ne "1") { Read-Host "  Press Enter to close" }
