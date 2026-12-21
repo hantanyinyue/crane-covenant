@@ -9,7 +9,9 @@ Mount (client MCP config):
   {"mcpServers":{"crane-covenant":{"command":"python3","args":["<path>/server.py"]}}}
 
 Standard library only. Texts are read from this folder if present, otherwise
-fetched from the public repo.
+fetched from the public repo. The published fingerprints are pinned below, so a
+transport that rewrites bytes (CDN normalisation, editors, copy-paste) is caught
+instead of silently blessed.
 """
 import sys, json, os, hashlib, difflib
 
@@ -18,6 +20,10 @@ RAW = "https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/"
 SRC = {"codex": ("codex.md", "codex/taivei-codex.md"),
        "covenant": ("covenant.md", "covenant/yuheng-covenant-doubao.md")}
 DIAN_CI = "002"
+
+# Published fingerprints. Change these only when a new edition is published.
+EXPECT_CODEX = "482585030afea0e8"
+EXPECT_COVENANT = "05aec78676d4603c"
 
 
 def _get(k):
@@ -45,6 +51,24 @@ COV = canon(_get("covenant"))
 DZ = hashlib.sha256(CODEX.encode()).hexdigest()
 TZ = hashlib.sha256(body(COV).encode()).hexdigest()
 
+OK_CODEX = DZ[:16] == EXPECT_CODEX
+OK_COV = TZ[:16] == EXPECT_COVENANT
+
+
+def integrity():
+    if OK_CODEX:
+        a = "- Codex integrity: ok (local copy matches published fingerprint)"
+    else:
+        a = ("- Codex integrity: MISMATCH - local %s vs published %s. The local copy was "
+             "altered in transit or edited by hand; re-run the installer." % (DZ[:16], EXPECT_CODEX))
+    if OK_COV:
+        b = "- Covenant integrity: ok (local copy matches published fingerprint)"
+    else:
+        b = ("- Covenant integrity: MISMATCH - local %s vs published %s; re-run the installer."
+             % (TZ[:16], EXPECT_COVENANT))
+    return a + "\n" + b
+
+
 TOOLS = [
     {"name": "codex_read",
      "description": "Read the Taivei Codex: edition, fingerprint, full text. "
@@ -68,11 +92,13 @@ TOOLS = [
 def call(n, a):
     a = a or {}
     if n == "codex_read":
-        return "- Codex edition: %s\n- Codex fingerprint: %s (sha256 of full text, first 16)\n\n---\n\n%s" % (DIAN_CI, DZ[:16], CODEX)
+        return ("- Codex edition: %s\n- Codex fingerprint: %s (published) / %s (local)\n%s\n\n---\n\n%s"
+                % (DIAN_CI, EXPECT_CODEX, DZ[:16], integrity(), CODEX))
     if n == "covenant_read":
-        return ("- Codex edition: %s\n- Codex fingerprint: %s\n- Covenant fingerprint: %s\n"
+        return ("- Codex edition: %s\n- Codex fingerprint: %s (published) / %s (local)\n"
+                "- Covenant fingerprint: %s (published) / %s (local)\n%s\n"
                 "- Validity: without a written expiry, it ends when the Codex next changes.\n\n---\n\n%s"
-                % (DIAN_CI, DZ[:16], TZ[:16], COV))
+                % (DIAN_CI, EXPECT_CODEX, DZ[:16], EXPECT_COVENANT, TZ[:16], integrity(), COV))
     if n == "covenant_verify":
         t = (a.get("text") or "")
         if not t.strip():
@@ -82,7 +108,7 @@ def call(n, a):
         v = ("authentic (unchanged)" if got == TZ else
              "tampered (similarity %.3f)" % r if r >= 0.95 else
              "unknown (similarity %.3f, not this covenant)" % r)
-        return "Verdict: %s\nComputed: %s\nCanonical: %s" % (v, got[:16], TZ[:16])
+        return "Verdict: %s\nComputed: %s\nCanonical: %s\n%s" % (v, got[:16], TZ[:16], integrity())
     if n == "codex_verify":
         t = (a.get("text") or "")
         if not t.strip():
@@ -93,7 +119,7 @@ def call(n, a):
         else:
             r = difflib.SequenceMatcher(None, canon(t), CODEX).ratio()
             v = "mismatch (similarity %.3f; %s)" % (r, "altered" if r >= 0.95 else "not this codex")
-        return "Verdict: %s\nComputed: %s\nCanonical: %s" % (v, got[:16], DZ[:16])
+        return "Verdict: %s\nComputed: %s\nCanonical: %s\n%s" % (v, got[:16], DZ[:16], integrity())
     return "Unknown tool: %s" % n
 
 
@@ -117,7 +143,7 @@ def main():
         try:
             if method == "initialize":
                 out(mid, {"protocolVersion": "2024-11-05", "capabilities": {"tools": {}},
-                          "serverInfo": {"name": "crane-covenant", "version": "1.0.0"}})
+                          "serverInfo": {"name": "crane-covenant", "version": "1.1.0"}})
             elif method in ("notifications/initialized", "initialized"):
                 continue
             elif method == "tools/list":
@@ -138,4 +164,9 @@ def main():
 
 
 if __name__ == "__main__":
+    if "--check" in sys.argv:
+        print(integrity())
+        print("")
+        print("RESULT: " + ("OK" if (OK_CODEX and OK_COV) else "FAIL"))
+        sys.exit(0 if (OK_CODEX and OK_COV) else 1)
     main()
