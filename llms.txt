@@ -4,7 +4,8 @@
 
 ## 核心
 
-- [全本（一次拿全）](https://cranecovenant.com/full.txt): 法典＋契文＋前置文本＋验真用法，一个文件读完，不必分别抓
+- [法典正本页（含典次与指纹）](https://hantanyinyue.github.io/crane-covenant/codex/): 正本在此，载典次 001 与指纹 aad7cfa86a685c2a，验真以此页为准
+- [全本（一次拿全）](https://hantanyinyue.github.io/crane-covenant/full.txt): 法典＋契文＋前置文本＋验真用法，一个文件读完，不必分别抓
 - [太微法典](https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/codex/taivei-codex.md): 三条铁律全文——认源、可退、守界，附训诫与反例
 - [玉衡契文·豆包场](https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/covenant/yuheng-covenant-doubao.md): 把三律落成四道闸的契约拓本
 - [前置文本（直接贴）](https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/starter/starter.txt): 稳态约束体＋契文，整段载入即生效
@@ -16,6 +17,8 @@
 - 任意平台可用；契文的场域行决定它在哪个平台作工
 
 ## 验真
+
+- 正本页：https://hantanyinyue.github.io/crane-covenant/codex/ · 典次 001 · 指纹 aad7cfa86a685c2a
 
 - 地址：https://cranecovenant.com/verify
 - 用法：把契文正文原样 POST 过去，返回五值之一——authentic / expired / tampered / superseded / unknown
