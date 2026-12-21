@@ -32,6 +32,17 @@
 | [`covenant/yuheng-covenant-doubao.md`](covenant/yuheng-covenant-doubao.md) | 要照着做的人 | 契文：把三律落成闸（先行试用版，闸数不列于外） |
 | [全本（一次拿全）](https://cranecovenant.com/full.txt) | 想一次读完的人 | 法典＋契文＋前置文本＋验真用法，一个文件 |
 
+## 挂进 AI 客户端（装一次，不用再贴）
+
+不想每次粘贴的，装一次：客户端自己读法典、自己验文本。
+
+- **Windows**：[install.bat](https://hantanyinyue.github.io/crane-covenant/mcp/install/install.bat)，双击
+- **macOS**：[install-macos.command](https://hantanyinyue.github.io/crane-covenant/mcp/install/install-macos.command)，双击（被拦就右键→打开）
+
+装完重启客户端，问它一句“读一遍太微法典，第一条是什么”。安装器会先核对指纹，对不上就停、不写任何配置。
+
+需要 Python 3，支持 Claude Desktop 这类 MCP 客户端。装的是什么、怎么卸、怎么自查：见 [mcp/](https://hantanyinyue.github.io/crane-covenant/mcp/)。
+
 ## 怎么用
 
 1. 打开一个**新会话**（旧会话上下文已挤，效果减半）。
