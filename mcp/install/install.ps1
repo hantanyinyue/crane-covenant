@@ -1,9 +1,11 @@
 # Crane Covenant installer for Claude Desktop on Windows
 $ErrorActionPreference = "Stop"
 
+# raw first (byte-exact), CDN only as fallback: some CDNs normalise bytes, which
+# would break the published fingerprints. The self-check below catches it.
 $SOURCES = @(
-  "https://cdn.jsdelivr.net/gh/hantanyinyue/crane-covenant@main/",
-  "https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/"
+  "https://raw.githubusercontent.com/hantanyinyue/crane-covenant/main/",
+  "https://cdn.jsdelivr.net/gh/hantanyinyue/crane-covenant@main/"
 )
 $DEST = Join-Path $env:USERPROFILE ".crane-covenant"
 $FILES = [ordered]@{
@@ -16,6 +18,18 @@ Write-Host ""
 Write-Host "  Crane Covenant - Taivei Codex + Yuheng Covenant" -ForegroundColor Yellow
 Write-Host "  -----------------------------------------------"
 Write-Host ""
+
+$py = $null
+foreach ($c in @("python", "python3", "py")) {
+  $p = Get-Command $c -ErrorAction SilentlyContinue
+  if ($p) { $py = $p.Source; break }
+}
+if (-not $py) {
+  Write-Host "  ! Python 3 is required. Install from https://www.python.org/downloads/ then run this again." -ForegroundColor Red
+  if ($env:CRANE_SILENT -ne "1") { Read-Host "  Press Enter to exit" }
+  exit 1
+}
+Write-Host ("  python: " + $py)
 
 New-Item -ItemType Directory -Force -Path $DEST | Out-Null
 $hasCurl = $null -ne (Get-Command curl.exe -ErrorAction SilentlyContinue)
@@ -38,18 +52,16 @@ foreach ($k in $FILES.Keys) {
   Write-Host ("  ok " + $k + " (" + (Get-Item $out).Length + " bytes)")
 }
 
-$py = $null
-foreach ($c in @("python", "python3", "py")) {
-  $p = Get-Command $c -ErrorAction SilentlyContinue
-  if ($p) { $py = $p.Source; break }
-}
-if (-not $py) {
+Write-Host "  checking fingerprints ..."
+$chk = (& $py (Join-Path $DEST "server.py") --check) -join "`n"
+Write-Host $chk
+if ($chk -notmatch "RESULT: OK") {
   Write-Host ""
-  Write-Host "  ! Python 3 is required. Install from https://www.python.org/downloads/ then run this again." -ForegroundColor Red
+  Write-Host "  ! the downloaded texts do not match the published fingerprints." -ForegroundColor Red
+  Write-Host "    remove $DEST and run this installer again." -ForegroundColor Red
   if ($env:CRANE_SILENT -ne "1") { Read-Host "  Press Enter to exit" }
   exit 1
 }
-Write-Host ("  python: " + $py)
 
 $cfgDir = Join-Path $env:APPDATA "Claude"
 $cfg = Join-Path $cfgDir "claude_desktop_config.json"
