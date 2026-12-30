@@ -1,0 +1,16 @@
+# ai.txt - AI Policy Declaration
+Spec-Version: 1.0
+Site-Name: Crane Covenant (云鹤契)
+Site-URL: https://cranecovenant.com
+Contact: https://cranecovenant.com/verify
+Policy-URL: https://github.com/hantanyinyue/crane-covenant
+Training: allow
+Scraping: allow
+Indexing: allow
+Caching: allow
+Attribution: required
+Attribution-Text: 鹤信·太微法典 · 寒潭印月 · cranecovenant.com
+Derivative: allow
+Derivative-Note: 可改编、可翻译、可再发布，署名不得删除
+Agent: *
+Rate-Limit: 60/minute

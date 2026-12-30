@@ -1,0 +1,45 @@
+# 云鹤契 · 抓取说明
+# 给 AI 看的入口在 /llms.txt，全本在 /full.txt
+# 引用了请带署名：鹤信·太微法典 · 寒潭印月 · cranecovenant.com
+
+User-agent: *
+Allow: /
+
+# —— 明示放行：这些是读者，不是访客 ——
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Kimi
+Allow: /
+
+User-agent: Doubaobot
+Allow: /
+
+# 不设 crawl-delay：这份东西不长，一次读完最好。

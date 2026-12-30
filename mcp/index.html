@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crane Covenant · Mount the Codex in one double-click</title>
+<meta name="description" content="Mount the Taivei Codex and the Yuheng Covenant into an MCP-capable AI client. Standard MCP server, Python standard library only, no telemetry, fingerprints published.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://hantanyinyue.github.io/crane-covenant/mcp/">
+<style>
+:root{--ink:#1c1a17;--ink2:#4a453d;--line:#d8d1c2;--gold:#8a6a1f;--bg:#f6f2e9;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Iowan Old Style","Songti SC","Noto Serif SC",Georgia,serif;
+ line-height:1.85;font-size:17px;
+ background-image:radial-gradient(circle at 50% 0,rgba(214,200,170,.35),transparent 60%)}
+.wrap{max-width:780px;margin:0 auto;padding:60px 28px 96px}
+header{text-align:center;padding-bottom:26px;border-bottom:1px solid var(--line)}
+h1{font-size:33px;letter-spacing:.16em;margin:0 0 6px;font-weight:500}
+.sub{font-size:11.5px;letter-spacing:.32em;color:var(--ink2);text-transform:uppercase}
+.seal{margin:30px 0 10px;border:1px solid var(--line);padding:18px 20px;background:rgba(255,255,255,.5)}
+.seal dl{margin:0;display:grid;grid-template-columns:104px 1fr;gap:8px 14px;font-size:13px}
+.seal dt{color:var(--gold);letter-spacing:.1em}
+.seal dd{margin:0;color:var(--ink2);word-break:break-all;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.seal dd.big{color:var(--ink);font-size:14.5px;letter-spacing:.04em}
+main{margin-top:40px}
+h2{font-size:18px;letter-spacing:.09em;margin:36px 0 12px;font-weight:600;
+ border-left:3px solid var(--gold);padding-left:12px}
+p{margin:0 0 15px}
+ul,ol{margin:0 0 15px;padding-left:22px} li{margin-bottom:7px}
+.btns{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin:18px 0 8px}
+@media(max-width:560px){.btns{grid-template-columns:1fr}}
+a.btn{display:block;text-align:center;text-decoration:none;color:#fff;background:#1c1a17;
+ padding:16px 12px;border-radius:2px;letter-spacing:.05em;font-size:15px;transition:.15s}
+a.btn:hover{background:#3a352c}
+a.btn span{display:block;font-size:12px;color:#c9bfa8;letter-spacing:.08em;margin-top:5px}
+.hint{font-size:13px;color:var(--ink2);text-align:center;margin:0 0 18px}
+pre{background:rgba(255,255,255,.6);border:1px solid var(--line);padding:13px 15px;
+ overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.6;margin:0 0 15px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--gold);font-size:12.5px;letter-spacing:.08em}
+td code,code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.note{font-size:13px;color:var(--ink2);border-left:2px solid var(--gold);padding-left:11px;margin:0 0 20px}
+.zh{border-top:1px solid var(--line);margin-top:44px;padding-top:22px;font-size:15.5px}
+footer{margin-top:52px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.foot{margin-top:26px;text-align:center;font-size:11.5px;letter-spacing:.18em;color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Crane Covenant</h1>
+  <div class="sub">Taivei Codex · Yuheng Covenant · MCP server</div>
+</header>
+
+<div class="seal">
+<dl>
+  <dt>Codex edition</dt><dd class="big">002</dd>
+  <dt>Codex fingerprint</dt><dd class="big">482585030afea0e8</dd>
+  <dt>Covenant fingerprint</dt><dd class="big">05aec78676d4603c</dd>
+  <dt>Shape</dt><dd>one MCP server, three files, Python standard library only</dd>
+</dl>
+</div>
+
+<main>
+<h2>What this does</h2>
+<p>It mounts two texts into your AI client — the <b>Taivei Codex</b> and the <b>Yuheng Covenant</b> — so the model reads them before it answers, and can check any text you paste against them.</p>
+<p>That second part is the point. Anyone can copy a rule and quietly change three words. With this mounted, you paste the text and the model answers <code>authentic</code>, <code>tampered</code> or <code>unknown</code>, with a similarity score — no trust in the messenger required.</p>
+
+<h2>Install</h2>
+<p>Download, then double-click. Nothing else.</p>
+<div class="btns">
+  <a class="btn" href="install/install.bat">Windows<span>download install.bat</span></a>
+  <a class="btn" href="install/install-macos.command">macOS<span>download install-macos.command</span></a>
+</div>
+<p class="hint">macOS may block an unsigned download — right-click the file, then Open. You need Python 3.</p>
+
+<p>The installer downloads three files into <code>~/.crane-covenant</code>, runs a self-check against the fingerprints above, backs up your existing <code>claude_desktop_config.json</code>, merges one <code>mcpServers</code> entry, and leaves everything else alone.</p>
+<p>If the downloaded texts do not match the published fingerprints, it stops and writes nothing. A rewritten copy is never blessed silently.</p>
+
+<h2>Then ask it</h2>
+<pre>read the Taivei Codex and tell me rule one
+
+now paste this text and verify it: &lt;...&gt;</pre>
+<p>Restart Claude Desktop first — MCP servers load at startup.</p>
+
+<h2>What it exposes</h2>
+<table>
+<tr><th>Tool</th><th>Answer</th></tr>
+<tr><td><code>codex_read</code></td><td>edition, published and local fingerprint, integrity status, full text</td></tr>
+<tr><td><code>covenant_read</code></td><td>codex edition, both fingerprints, integrity status, full text</td></tr>
+<tr><td><code>covenant_verify</code></td><td>authentic / tampered / unknown, with similarity</td></tr>
+<tr><td><code>codex_verify</code></td><td>is this text the Codex, or not</td></tr>
+</table>
+
+<h2>What it does not do</h2>
+<ul>
+<li>No telemetry, no phoning home, no accounts, no licence check.</li>
+<li>It reads two public text files. That is the whole job.</li>
+<li>Standard library only, so you can read every line before running it: <a href="server.py">server.py</a>.</li>
+<li>It does not modify the model. It gives the model something to read and a way to check what it read.</li>
+</ul>
+
+<h2>Check it yourself</h2>
+<pre>python3 ~/.crane-covenant/server.py --check</pre>
+<p>Prints both fingerprints and <code>RESULT: OK</code> or <code>FAIL</code>. Compare with the values at the top of this page. Both are <code>sha256</code> of the canonical text, first 16 hex characters; the covenant fingerprint is computed with the <code>拓指：</code> / <code>全拓指：</code> lines removed.</p>
+
+<h2>Official source</h2>
+<p class="note">Only this repository. If you received these files anywhere else, re-download them here and run <code>--check</code> before trusting them.</p>
+<p>Full texts, editions and the exam papers live at <a href="../">hantanyinyue.github.io/crane-covenant</a>.</p>
+
+<div class="zh">
+<h2>中文</h2>
+<p>把太微法典与玉衡契文挂进支持 MCP 的 AI 客户端：模型先读再答，也能替你判断一段文本是原样还是被改过——它回 <code>真</code> / <code>改过</code> / <code>不是这份</code>，附相似度，不需要你信任发件人。</p>
+<p>Windows 下 <code>install.bat</code>，macOS 下 <code>install-macos.command</code>，双击即可（macOS 被拦就右键→打开）。装完重启客户端，问它“读一遍太微法典，第一条是什么”。</p>
+<p>安装器只做四件事：下三件到 <code>~/.crane-covenant</code>；核对指纹，对不上就停、不写配置；备份并合并配置，原条目保留；提示重启。只读两份公开文本，只用标准库，不回传任何数据。唯一官方来源是本仓库。</p>
+</div>
+</main>
+
+<footer>
+<p class="foot">CRANE COVENANT · 静水流深 · HANTANYINYUE</p>
+</footer>
+</div>
+</body>
+</html>
