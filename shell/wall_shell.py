@@ -28,6 +28,7 @@ import urllib.request
 TZ = datetime.timezone(datetime.timedelta(hours=8))
 HERE = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(HERE, "shell_config.json")
+UA = "Mozilla/5.0 (compatible; +covenant-shell)"
 
 
 def load_config():
@@ -44,7 +45,9 @@ def pull(cfg):
     if not url:
         sys.stderr.write("配置缺 source_url。\n")
         sys.exit(2)
-    with urllib.request.urlopen(url, timeout=25) as r:
+    with urllib.request.urlopen(
+            urllib.request.Request(url, headers={"User-Agent": UA}),
+            timeout=25) as r:
         text = r.read().decode("utf-8", errors="ignore").strip()
     if not text:
         sys.stderr.write("拉取为空：%s\n" % url)
